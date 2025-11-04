@@ -40,9 +40,7 @@ public class Client implements Runnable {
             }
             
             System.out.println("Success! Result: " + response[1]);
-            
-            Thread.sleep(1000);
-            
+                        
         } catch (Exception e) {
             e.printStackTrace();
         }
