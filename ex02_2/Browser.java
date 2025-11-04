@@ -19,7 +19,7 @@ public class Browser extends JFrame implements ActionListener, Runnable {
 	private JButton startButton;
 
 	// Deklaration Ihrer Synchronisations-Hilfsklassen hier:
-    MyCountDownLatch startLatch;
+    Thread[] threads;
     MyCountDownLatch progressLatch;
 	
 	public Browser(int downloads) {
@@ -27,7 +27,7 @@ public class Browser extends JFrame implements ActionListener, Runnable {
 		this.downloads = downloads;
 		
 		// Initialisierung Ihrer Synchronisations-Hilfsklassen hier:
-        startLatch = new MyCountDownLatch(1);
+        threads = new Thread[downloads];
         progressLatch = new MyCountDownLatch(downloads);
 
 
@@ -48,7 +48,7 @@ public class Browser extends JFrame implements ActionListener, Runnable {
 			// neue Download-Threads erzeugen und starten
 			// ggf. müssen Synchronisations-Objekte im Konstruktor übergeben werden!!
 			// balken ist ebenfalls zu übergeben!
-            new Thread(new Download(balken[i], startLatch, progressLatch)).start();
+            threads[i] = new Thread(new Download(balken[i], progressLatch));
 		}
 
 		startButton = new JButton("Downloads starten");
@@ -71,7 +71,9 @@ public class Browser extends JFrame implements ActionListener, Runnable {
 	public void actionPerformed(ActionEvent e) {
         System.out.println("Action performed!");
         
-        startLatch.countDown();
+        for(int i = 0; i < downloads; i++) {
+            threads[i].start();
+        }
 
 		startButton.setEnabled(false);
 		startButton.setSelected(false);
