@@ -9,34 +9,46 @@ import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
 
-public class Server {
+public class Server implements Runnable {
     public static void main(String[] args) {
         System.out.println("Starting Server on Port " + args[0]);
-        new Server(Integer.parseInt(args[0]));
+        runServer(Integer.parseInt(args[0]));
     }
     
-    public Server(int port) {
+    public static void runServer(int port) {
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             
             while(true) {
                 try {
-                    Socket s = serverSocket.accept();
-                    
-                    InputStream in = s.getInputStream();
-                    BufferedReader reader = new BufferedReader(new InputStreamReader(in));
-                    
-                    OutputStream out = s.getOutputStream();
-                    PrintWriter writer = new PrintWriter(out);
-                    
-                    writer.println("Hello from Server");
-                    writer.flush();
-                    
-                    System.out.println(reader.readLine());
+                    new Thread(new Server(serverSocket.accept())).start();
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
             }
         } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    private Socket socket;
+    
+    public Server(Socket socket) {
+        this.socket = socket;
+    }
+    
+    public void run() {
+        try {
+            InputStream in = socket.getInputStream();
+            BufferedReader reader = new BufferedReader(new InputStreamReader(in));
+            
+            OutputStream out = socket.getOutputStream();
+            PrintWriter writer = new PrintWriter(out);
+            
+            writer.println("Hello from Server");
+            writer.flush();
+            
+            System.out.println(reader.readLine());
+        } catch(IOException e) {
             e.printStackTrace();
         }
     }
