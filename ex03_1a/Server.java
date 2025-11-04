@@ -18,7 +18,7 @@ public class Server implements Runnable {
     public static void runServer(int port) {
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             
-            while(true) {
+            while (true) {
                 try {
                     new Thread(new Server(serverSocket.accept())).start();
                 } catch (IOException e) {
@@ -37,6 +37,8 @@ public class Server implements Runnable {
     }
     
     public void run() {
+        System.out.println("Connection opened");
+        
         try {
             InputStream in = socket.getInputStream();
             BufferedReader reader = new BufferedReader(new InputStreamReader(in));
@@ -44,10 +46,15 @@ public class Server implements Runnable {
             OutputStream out = socket.getOutputStream();
             PrintWriter writer = new PrintWriter(out);
             
-            writer.println("Hello from Server");
-            writer.flush();
+            String input;
+            while((input = reader.readLine()) != null) {
+                System.out.println("> " + input);
+                writer.println("<Client> " + input);
+                writer.flush();
+            }
             
-            System.out.println(reader.readLine());
+            System.out.println("Connection closed.");
+            
         } catch(IOException e) {
             e.printStackTrace();
         }

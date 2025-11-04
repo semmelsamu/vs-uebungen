@@ -7,6 +7,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.util.Scanner;
 
 public class Client {
     public static void main(String[] args) {
@@ -24,7 +25,18 @@ public class Client {
             OutputStream out = s.getOutputStream();
             PrintWriter writer = new PrintWriter(out);
             
-            System.out.println(reader.readLine());
+            Scanner scanner = new Scanner(System.in);
+            
+            while (true) {
+                System.out.print("> ");
+                
+                String input = scanner.nextLine();
+                writer.println(input);
+                writer.flush();
+                
+                System.out.println(reader.readLine());
+            }
+            
         } catch (IOException e) {
             e.printStackTrace();
         }
