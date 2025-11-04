@@ -9,7 +9,6 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.LinkedList;
 import java.util.List;
 
 public class RequestHandler implements Runnable {
@@ -28,27 +27,34 @@ public class RequestHandler implements Runnable {
             OutputStream out = socket.getOutputStream();
             PrintWriter writer = new PrintWriter(out);
             
-            String input;
-            // List<String> headers = new LinkedList<>();
-            while((input = reader.readLine()) != "") {
-                // headers.add(input);
-                System.out.println(input);
-            }
+            String request = reader.readLine();
             
-            System.out.println("Request ended");
+            System.out.println("Request received " + request);
+            String method = request.split(" ")[0];
+            
+            if (!method.equals("GET")) {
+                throw new RuntimeException("Method " + method + " is not implemented");
+            }
             
             List<String> response = Files.readAllLines(Paths.get("./index.html"));
             
             writer.println("HTTP/1.1 200 OK");
             writer.println("Content-Type: text/html");
             
+            writer.println();
+            
             for (int i = 0; i < response.size(); i++) {
-                writer.println(response);
+                writer.println(response.get(i));
             }
             
             writer.println();
+            writer.flush();
             
             System.out.println("Response sent");
+            
+            socket.close();
+            
+            System.out.println("Socket closed");
         } catch (IOException e) {
             e.printStackTrace();
         }
