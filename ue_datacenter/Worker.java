@@ -52,7 +52,7 @@ public class Worker implements Runnable {
         int b = Integer.parseInt(reader.readLine());
         
         // Simulate demanding calculation
-        Thread.sleep(2000);
+        Thread.sleep(500 + a * 100 + b * 100);
         
         return Integer.toString(a + b);
     }

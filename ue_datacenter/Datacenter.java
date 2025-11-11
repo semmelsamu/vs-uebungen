@@ -6,7 +6,7 @@ import java.net.Socket;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class Datacenter {
+public class Datacenter extends Thread {
     
     private int port;
     private ExecutorService workers;

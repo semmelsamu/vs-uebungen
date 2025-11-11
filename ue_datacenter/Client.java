@@ -6,7 +6,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Random;
 
-public class Client implements Runnable {
+public class Client extends Thread {
     
     private Socket socket;
     
