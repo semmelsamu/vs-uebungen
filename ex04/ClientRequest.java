@@ -28,6 +28,8 @@ public class ClientRequest implements Runnable {
             PrintWriter writer = new PrintWriter(out);
             
             processRequest(reader, writer);
+            
+            socket.close();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -57,6 +59,7 @@ public class ClientRequest implements Runnable {
             writer.println("OK");
         } catch (Exception e) {
             writer.println("ERROR " + e.getMessage());
+            e.printStackTrace();
         } finally {
             writer.flush();
         }
@@ -67,6 +70,8 @@ public class ClientRequest implements Runnable {
         String username = reader.readLine();
         
         messageStore.register(username);
+        
+        System.out.println("Successfully registered " + username);
     }
     
     private void send(BufferedReader reader, PrintWriter writer) throws IOException {
@@ -77,6 +82,8 @@ public class ClientRequest implements Runnable {
         Message message = new Message(sender, receiver, content);
         
         messageStore.store(message);
+        
+        System.out.println("Successfully sent message to " + receiver);
     }
     
     private void get(BufferedReader reader, PrintWriter writer) throws IOException {
@@ -90,6 +97,8 @@ public class ClientRequest implements Runnable {
             writer.println(message.sender());
             writer.println(message.content());
         });
+        
+        System.out.println("Successfully retrieved " + messages.size() + " messages");
     }
     
 }

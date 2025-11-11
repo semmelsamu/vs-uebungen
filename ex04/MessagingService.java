@@ -21,6 +21,7 @@ public class MessagingService {
             while(true) {
                 try {
                     Socket s = serverSocket.accept();
+                    System.out.println("New connection");
                     threadpool.execute(new ClientRequest(s, messageStore));
                 } catch (IOException e) {
                     e.printStackTrace();
